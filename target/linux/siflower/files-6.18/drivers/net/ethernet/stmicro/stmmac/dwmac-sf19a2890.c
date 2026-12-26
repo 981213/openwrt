@@ -152,6 +152,11 @@ static int sf19a2890_gmac_probe(struct platform_device *pdev)
 	}
 
 	plat_dat->bsp_priv = priv;
+	/* The COE parses one 802.1Q tag on TX and RX (the vendor driver
+	 * relies on it for its VLAN WAN), which lets 802.1Q-tagged frames
+	 * keep hardware checksumming both ways.
+	 */
+	plat_dat->flags |= STMMAC_FLAG_COE_8021Q;
 
 	ret = stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
 
